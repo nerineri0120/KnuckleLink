@@ -1,0 +1,64 @@
+# GitHub Actions：push するたびに、Linux と Windows の両方で自動でビルドとテストを行う
+#  ・Linux (GCC)    … サーバーとテスト
+#  ・Windows (MSVC) … クライアント・サーバー・テスト（Visual Studio のソリューション）
+#  どちらでも同じ「決定性ハッシュ」になれば、サーバーとクライアントの計算が一致する証明になる。
+#  できた exe / サーバーは「Actions」タブの各実行結果からダウンロードできる。
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    name: Linux (GCC) - server & tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build -j
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Upload server
+        uses: actions/upload-artifact@v4
+        with:
+          name: KnuckleLinkServer-linux-x64
+          path: build/KnuckleLinkServer
+
+  windows:
+    name: Windows (MSVC) - client, server & tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build solution
+        run: msbuild KnuckleLink.sln /p:Configuration=Release /p:Platform=x64 /m
+
+      - name: Test
+        run: Bin\Release\KnuckleLinkTests.exe
+
+      - name: Upload game
+        uses: actions/upload-artifact@v4
+        with:
+          name: KnuckleLink-windows-x64
+          path: |
+            Bin/Release/KnuckleLinkClient.exe
+            Bin/Release/KnuckleLinkServer.exe
+
+  docker:
+    name: Docker image (server)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t knucklelink-server .

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{C4241E58-F5EA-56DA-8CA4-54E9A2327E7D}</ProjectGuid>
+    <RootNamespace>Client</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup>
+    <TargetName>KnuckleLinkClient</TargetName>
+    <OutDir>$(SolutionDir)Bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)Obj\Client\$(Configuration)\</IntDir>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)Shared;$(ProjectDir)Client;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;windowscodecs.lib;ws2_32.lib;imm32.lib;winmm.lib;ole32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)Shared;$(ProjectDir)Client;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;windowscodecs.lib;ws2_32.lib;imm32.lib;winmm.lib;ole32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Client\Core\Font.cpp" />
+    <ClCompile Include="Client\Core\Graphics.cpp" />
+    <ClCompile Include="Client\Core\Input.cpp" />
+    <ClCompile Include="Client\Core\UI.cpp" />
+    <ClCompile Include="Client\Render\FighterRenderer.cpp" />
+    <ClCompile Include="Client\Render\StageRenderer.cpp" />
+    <ClCompile Include="Client\Scene\GameScene.cpp" />
+    <ClCompile Include="Client\Scene\ResultScene.cpp" />
+    <ClCompile Include="Client\Scene\SelectScene.cpp" />
+    <ClCompile Include="Client\Scene\TitleScene.cpp" />
+    <ClCompile Include="Client\main.cpp" />
+    <ClCompile Include="Shared\Game\Fighter.cpp" />
+    <ClCompile Include="Shared\Game\World.cpp" />
+    <ClCompile Include="Shared\Net\ClientConnection.cpp" />
+    <ClCompile Include="Shared\Net\LagSimulator.cpp" />
+    <ClCompile Include="Shared\Net\LanBrowser.cpp" />
+    <ClCompile Include="Shared\Net\Protocol.cpp" />
+    <ClCompile Include="Shared\Net\Socket.cpp" />
+    <ClCompile Include="Shared\Stage\StageList.cpp" />
+    <ClCompile Include="Shared\Sync\Predictor.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Client\Core\App.h" />
+    <ClInclude Include="Client\Core\Common.h" />
+    <ClInclude Include="Client\Core\Font.h" />
+    <ClInclude Include="Client\Core\Graphics.h" />
+    <ClInclude Include="Client\Core\Input.h" />
+    <ClInclude Include="Client\Core\UI.h" />
+    <ClInclude Include="Client\Render\FighterRenderer.h" />
+    <ClInclude Include="Client\Render\StageRenderer.h" />
+    <ClInclude Include="Client\Scene\GameScene.h" />
+    <ClInclude Include="Client\Scene\ResultScene.h" />
+    <ClInclude Include="Client\Scene\Scene.h" />
+    <ClInclude Include="Client\Scene\SceneManager.h" />
+    <ClInclude Include="Client\Scene\SelectScene.h" />
+    <ClInclude Include="Client\Scene\TitleScene.h" />
+    <ClInclude Include="Shared\Game\Fighter.h" />
+    <ClInclude Include="Shared\Game\FighterParams.h" />
+    <ClInclude Include="Shared\Game\InputBits.h" />
+    <ClInclude Include="Shared\Game\World.h" />
+    <ClInclude Include="Shared\Net\ClientConnection.h" />
+    <ClInclude Include="Shared\Net\LagSimulator.h" />
+    <ClInclude Include="Shared\Net\LanBrowser.h" />
+    <ClInclude Include="Shared\Net\Protocol.h" />
+    <ClInclude Include="Shared\Net\Socket.h" />
+    <ClInclude Include="Shared\Stage\Stage.h" />
+    <ClInclude Include="Shared\Stage\StageFlat.h" />
+    <ClInclude Include="Shared\Stage\StageList.h" />
+    <ClInclude Include="Shared\Sync\Predictor.h" />
+    <ClInclude Include="Shared\Util\ByteStream.h" />
+    <ClInclude Include="Shared\Util\Clock.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Server"><UniqueIdentifier>{200A6A38-F1C2-5466-B705-5D9B8818453D}</UniqueIdentifier></Filter>
+    <Filter Include="Shared"><UniqueIdentifier>{93DE81E6-EA91-5E65-B158-A6ED7E654B7B}</UniqueIdentifier></Filter>
+    <Filter Include="Shared\Game"><UniqueIdentifier>{FC6D7657-2F0A-51F8-934A-AF09C9414B08}</UniqueIdentifier></Filter>
+    <Filter Include="Shared\Net"><UniqueIdentifier>{5CFA6521-DF3F-5890-A49F-38B25F1A708F}</UniqueIdentifier></Filter>
+    <Filter Include="Shared\Stage"><UniqueIdentifier>{EECD55A4-C083-518B-BBEB-29792F7C27F0}</UniqueIdentifier></Filter>
+    <Filter Include="Shared\Sync"><UniqueIdentifier>{B0811E08-33A4-5CBB-9DD5-43FFC2DA248D}</UniqueIdentifier></Filter>
+    <Filter Include="Shared\Util"><UniqueIdentifier>{C29CF9FD-4E90-518C-AADD-444F96688F26}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Server\Log.cpp"><Filter>Server</Filter></ClCompile>
+    <ClCompile Include="Server\Room.cpp"><Filter>Server</Filter></ClCompile>
+    <ClCompile Include="Server\Server.cpp"><Filter>Server</Filter></ClCompile>
+    <ClCompile Include="Server\main.cpp"><Filter>Server</Filter></ClCompile>
+    <ClCompile Include="Shared\Game\Fighter.cpp"><Filter>Shared\Game</Filter></ClCompile>
+    <ClCompile Include="Shared\Game\World.cpp"><Filter>Shared\Game</Filter></ClCompile>
+    <ClCompile Include="Shared\Net\ClientConnection.cpp"><Filter>Shared\Net</Filter></ClCompile>
+    <ClCompile Include="Shared\Net\LagSimulator.cpp"><Filter>Shared\Net</Filter></ClCompile>
+    <ClCompile Include="Shared\Net\LanBrowser.cpp"><Filter>Shared\Net</Filter></ClCompile>
+    <ClCompile Include="Shared\Net\Protocol.cpp"><Filter>Shared\Net</Filter></ClCompile>
+    <ClCompile Include="Shared\Net\Socket.cpp"><Filter>Shared\Net</Filter></ClCompile>
+    <ClCompile Include="Shared\Stage\StageList.cpp"><Filter>Shared\Stage</Filter></ClCompile>
+    <ClCompile Include="Shared\Sync\Predictor.cpp"><Filter>Shared\Sync</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Server\Log.h"><Filter>Server</Filter></ClInclude>
+    <ClInclude Include="Server\Room.h"><Filter>Server</Filter></ClInclude>
+    <ClInclude Include="Server\Server.h"><Filter>Server</Filter></ClInclude>
+    <ClInclude Include="Shared\Game\Fighter.h"><Filter>Shared\Game</Filter></ClInclude>
+    <ClInclude Include="Shared\Game\FighterParams.h"><Filter>Shared\Game</Filter></ClInclude>
+    <ClInclude Include="Shared\Game\InputBits.h"><Filter>Shared\Game</Filter></ClInclude>
+    <ClInclude Include="Shared\Game\World.h"><Filter>Shared\Game</Filter></ClInclude>
+    <ClInclude Include="Shared\Net\ClientConnection.h"><Filter>Shared\Net</Filter></ClInclude>
+    <ClInclude Include="Shared\Net\LagSimulator.h"><Filter>Shared\Net</Filter></ClInclude>
+    <ClInclude Include="Shared\Net\LanBrowser.h"><Filter>Shared\Net</Filter></ClInclude>
+    <ClInclude Include="Shared\Net\Protocol.h"><Filter>Shared\Net</Filter></ClInclude>
+    <ClInclude Include="Shared\Net\Socket.h"><Filter>Shared\Net</Filter></ClInclude>
+    <ClInclude Include="Shared\Stage\Stage.h"><Filter>Shared\Stage</Filter></ClInclude>
+    <ClInclude Include="Shared\Stage\StageFlat.h"><Filter>Shared\Stage</Filter></ClInclude>
+    <ClInclude Include="Shared\Stage\StageList.h"><Filter>Shared\Stage</Filter></ClInclude>
+    <ClInclude Include="Shared\Sync\Predictor.h"><Filter>Shared\Sync</Filter></ClInclude>
+    <ClInclude Include="Shared\Util\ByteStream.h"><Filter>Shared\Util</Filter></ClInclude>
+    <ClInclude Include="Shared\Util\Clock.h"><Filter>Shared\Util</Filter></ClInclude>
+  </ItemGroup>
+</Project>

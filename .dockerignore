@@ -1,0 +1,7 @@
+build/
+Bin/
+Obj/
+.vs/
+.git/
+Client/
+docs/

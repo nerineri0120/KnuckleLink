@@ -1,0 +1,15 @@
+# ビルド結果
+build/
+Bin/
+Obj/
+out/
+x64/
+
+# Visual Studio
+.vs/
+*.user
+*.aps
+*.ipch
+*.VC.db
+*.VC.opendb
+CMakeSettings.json

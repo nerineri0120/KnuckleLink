@@ -1,0 +1,28 @@
+# systemd 用の設定（Linux サーバーで、起動時に自動でゲームサーバーを動かす）
+#
+#  1. サーバーをビルドして /usr/local/bin/KnuckleLinkServer に置く
+#       sudo cp build/KnuckleLinkServer /usr/local/bin/
+#  2. このファイルを置く
+#       sudo cp deploy/knucklelink-server.service /etc/systemd/system/
+#  3. 有効にして起動
+#       sudo systemctl daemon-reload
+#       sudo systemctl enable --now knucklelink-server
+#  4. 状態とログを見る
+#       systemctl status knucklelink-server
+#       journalctl -u knucklelink-server -f
+#  ※ クラウドのファイアウォール（セキュリティグループ）で UDP 50000 を開けること
+
+[Unit]
+Description=KnuckleLink dedicated game server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/KnuckleLinkServer --port 50000 --no-beacon --name "KNUCKLE ONLINE"
+Restart=on-failure
+RestartSec=3
+DynamicUser=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

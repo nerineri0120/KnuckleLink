@@ -1,0 +1,13 @@
+# 改行コードを自動で揃える（Windows と Linux の両方で編集するため）
+* text=auto
+
+# Visual Studio のファイルは CRLF
+*.sln             text eol=crlf
+*.vcxproj         text eol=crlf
+*.vcxproj.filters text eol=crlf
+
+# Linux で使うファイルは LF
+*.sh       text eol=lf
+*.service  text eol=lf
+*.yml      text eol=lf
+Dockerfile text eol=lf
